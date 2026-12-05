@@ -11,6 +11,7 @@ def resource_path(relative_path):
         base_path = Path.cwd()
     return str(base_path / relative_path)
 
+
 def determine_icon():
     if sys.platform == "win32":
         return resource_path("icons/icon.ico")
@@ -18,6 +19,7 @@ def determine_icon():
         return resource_path("icons/icon.icns")
     else:
         return resource_path("resources/app/icon.png")
+
 
 def main():
     html_file = resource_path("resources/app/index.html")

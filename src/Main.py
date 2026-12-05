@@ -98,7 +98,7 @@ def main():
         if not zip_input:
             print("Error: The zip file path is invalid.")
             sys.exit(1)
-            
+
         with zipfile.ZipFile(zip_input) as zip_file:
             zip_file.extractall("resources/app")
 
@@ -132,28 +132,23 @@ def main():
     with open(name_app_alt, "r", encoding="utf-8") as file:
         name_game = file.read()
 
-    data = {
-        "name": name_game,
-        "version": "1.0.0"
-    }
+    data = {"name": name_game, "version": "1.0.0"}
 
     with open("resources/app/package.json", "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4)
 
     while True:
-        choice = (
-            input(
-                'Type "test" to preview or "compile" to convert to EXE (or "exit" to quit): '
-            )
-            .strip()
-            .lower()
-        )
+        print("\n1. Preview")
+        print("2. Convert to EXE")
+        print("3. Exit")
 
-        if choice == "test":
+        choice = input("Select an option (1-3): ")
+
+        if choice == "1":
             preview_game(title_alt)
-        elif choice == "compile":
+        elif choice == "2":
             run_build()
-        elif choice == "exit":
+        elif choice == "3":
             break
         else:
             print("Invalid user's input.")
