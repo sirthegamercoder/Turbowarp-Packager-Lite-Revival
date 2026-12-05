@@ -1,4 +1,5 @@
 from pathlib import Path
+import zipfile
 import json
 import sys
 import re
@@ -88,6 +89,19 @@ def run_build():
 
 
 def main():
+    pa = Path("resources/app/assets")
+
+    if pa.exists():
+        print("The project assets is exists, ignore user input.")
+    else:
+        zip_input = input("Enter zip file path of your project: ")
+        if not zip_input:
+            print("Error: The zip file path is invalid.")
+            sys.exit(1)
+            
+        with zipfile.ZipFile(zip_input) as zip_file:
+            zip_file.extractall("resources/app")
+
     ensure_index_html()
 
     html_file = resource_path("resources/app/index.html")
